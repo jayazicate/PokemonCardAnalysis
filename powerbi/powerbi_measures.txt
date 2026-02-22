@@ -1,0 +1,34 @@
+
+-- Rolling 30 Day Average
+Rolling 30 Day Avg =
+CALCULATE(
+    AVERAGE(pokemon_chase_card_prices[market_price]),
+    DATESINPERIOD(
+        pokemon_chase_card_prices[date],
+        MAX(pokemon_chase_card_prices[date]),
+        -30,
+        DAY
+    )
+)
+
+-- Percent Change From Release
+Percent Change =
+DIVIDE(
+    AVERAGE(pokemon_chase_card_prices[market_price]) - 
+    CALCULATE(
+        AVERAGE(pokemon_chase_card_prices[market_price]),
+        FILTER(
+            pokemon_chase_card_prices,
+            pokemon_chase_card_prices[date] = 
+            MIN(pokemon_chase_card_prices[release_date])
+        )
+    ),
+    CALCULATE(
+        AVERAGE(pokemon_chase_card_prices[market_price]),
+        FILTER(
+            pokemon_chase_card_prices,
+            pokemon_chase_card_prices[date] = 
+            MIN(pokemon_chase_card_prices[release_date])
+        )
+    )
+)
